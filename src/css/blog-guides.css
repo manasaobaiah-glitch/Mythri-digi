@@ -1,0 +1,66 @@
+/* Four equal sequences include their trailing gutter, so one quarter is a full loop. */
+@keyframes blog-guide-scroll {
+  from { transform: translateX(var(--blog-edge-offset)); }
+  to { transform: translateX(calc(-25% + var(--blog-edge-offset))); }
+}
+
+.blog-guide-row {
+  --blog-edge-offset: calc(-0.16 * var(--blog-card-width));
+}
+
+.blog-guide-row[data-direction="reverse"] {
+  --blog-edge-offset: calc(-0.42 * var(--blog-card-width));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blog-guide-overlay {
+    clip-path: inset(6% 0 round 12px);
+    transition: opacity 360ms ease, clip-path 380ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .blog-guide-overlay > * {
+    translate: 0 7px;
+    transition: translate 430ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .blog-guide-overlay > p { transition-delay: 65ms; }
+  .group:is(:hover, :focus-visible) > .blog-guide-overlay { clip-path: inset(0); }
+  .group:is(:hover, :focus-visible) > .blog-guide-overlay > * { translate: none; }
+
+  .blog-guide-track {
+    animation: blog-guide-scroll 36s linear infinite;
+  }
+
+  .blog-guide-row[data-direction="reverse"] .blog-guide-track {
+    animation-direction: reverse;
+  }
+
+  @media (hover: hover) {
+    .blog-guide-row:hover .blog-guide-track {
+      animation-play-state: paused;
+    }
+  }
+}
+
+/* Keyboard focus and reduced motion use the original cards in a scrollable strip. */
+.blog-guide-row:has(:focus-visible) {
+  overflow-x: auto;
+}
+
+.blog-guide-row:has(:focus-visible) .blog-guide-track {
+  animation: none;
+}
+
+.blog-guide-row:has(:focus-visible) .blog-guide-sequence[aria-hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-guide-row {
+    overflow-x: auto;
+  }
+
+  .blog-guide-sequence[aria-hidden] {
+    display: none;
+  }
+}

@@ -1,0 +1,25 @@
+@media (prefers-reduced-motion: no-preference) {
+  [data-entrance-visible="true"] .voices-marker-pulse {
+    animation: voices-marker-pulse 2.8s ease-out infinite;
+  }
+}
+
+@keyframes voices-marker-pulse {
+  from { opacity: 0.55; transform: scale(0.95); }
+  75%, to { opacity: 0; transform: scale(2); }
+}
+
+@media (min-width: 64rem) {
+  .voices-location-preview {
+    --preview-width: min(20rem, 100%);
+    position: absolute;
+    width: var(--preview-width);
+    left: clamp(0px, calc(var(--marker-x) - var(--preview-width) / 2), calc(100% - var(--preview-width)));
+    bottom: calc(100% - var(--marker-y) + 16px);
+  }
+
+  .voices-location-preview[data-placement="below"] {
+    top: calc(var(--marker-y) + 16px);
+    bottom: auto;
+  }
+}

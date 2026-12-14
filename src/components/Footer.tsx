@@ -150,10 +150,10 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="home-content grid justify-items-center gap-3 border-t border-[var(--mythri-logo-yellow)] pt-5 text-center text-sm md:grid-cols-3 md:items-center">
+        <div className="home-content grid justify-items-start gap-3 border-t border-[var(--mythri-logo-yellow)] pt-5 text-left text-sm md:grid-cols-3 md:items-center md:justify-items-center md:text-center">
           <p className="md:justify-self-start">© 2026 Mythri DigiTech</p>
           <p>Designed by <a href="https://sunseaz.com" className={linkClass + ' font-semibold'}>sunseaz.com</a></p>
-          <a href="#home" className="group home-button site-button gap-2 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mythri-blue)] md:justify-self-end">
+          <a href="#home" style={{ backgroundColor: 'var(--mythri-logo-yellow)', color: '#000000' }} className="group home-button gap-2 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mythri-blue)] md:justify-self-end">
             Back to Top <ArrowUp aria-hidden="true" className="size-4 motion-safe:transition-transform motion-safe:group-hover:-translate-y-1 motion-safe:group-focus-visible:-translate-y-1" />
           </a>
         </div>

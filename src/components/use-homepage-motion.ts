@@ -55,24 +55,14 @@ export function useHomepageMotion(root: RefObject<HTMLDivElement | null>) {
         return timeline
       }
 
-      const hero = element.querySelector('.hero, .home-two-hero')
+      const hero = element.querySelector('.hero')
       if (hero) {
         const opening = gsap.timeline()
         addGroups(hero, opening, [
           words,
           lines,
           { selector: '.hero-backdrop', from: { clipPath: 'inset(3% 0% 3% 0% round 0px)' }, at: 0 },
-          { selector: '.home-two-rail-window', from: { ...rise, clipPath: 'inset(9% 0% 9% 0% round 0px)' }, at: 0.16, stagger: 0.075 },
         ], managed)
-
-        const alternateLayout = hero.querySelector('.home-two-layout')
-        if (alternateLayout) {
-          gsap.to(alternateLayout, {
-            y: 32,
-            ease: 'none',
-            scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.4 },
-          })
-        }
       }
 
       scene('#how-to-use-digital-services', [

@@ -1,11 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { ChevronDown, Menu } from 'lucide-react'
-import logo from '../assets/logo.png'
+import logo from '../assets/logo-horizontal.png'
 import { navigationItems, type NavigationItem } from '../data/navigation'
 
 const destinations: Record<string, string> = {
-  'Home 1': '/',
-  'Home 2': '/home-2',
+  Home: '#home',
   'Utility Bill Payments': '#hero-services',
   'Education Fee Payment': '#hero-services',
   'Domestic Money Transfer (DMT)': '#hero-services',
@@ -100,7 +99,7 @@ export default function Header() {
       <nav
         ref={nav}
         aria-label="Main navigation"
-        className="pointer-events-auto relative mx-auto flex h-[var(--nav-height)] w-[calc(100%-1.5rem)] translate-y-2.5 items-center justify-between gap-2 rounded-2xl border border-black/10 bg-white px-2.5 shadow-sm motion-safe:animate-[homepage-nav-entrance_480ms_ease-out_both] sm:w-[calc(100%-2.5rem)] sm:translate-y-3 sm:px-4 min-[68rem]:max-w-[76rem]"
+        className="pointer-events-auto relative mx-auto flex h-[var(--nav-height)] w-[calc(100%-1.5rem)] max-w-[86rem] translate-y-2.5 items-center justify-between gap-2 rounded-2xl border border-black/10 bg-white px-2.5 shadow-sm motion-safe:animate-[homepage-nav-entrance_480ms_ease-out_both] sm:w-[calc(100%-2.5rem)] sm:translate-y-3 sm:gap-5 sm:px-4"
         onClick={(event) => {
           if (event.target instanceof Element && event.target.closest('a')) closeMenus(nav.current)
         }}
@@ -115,14 +114,14 @@ export default function Header() {
           menu.querySelector<HTMLElement>(':scope > summary')?.focus()
         }}
       >
-        <a className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2" href="#home" aria-label="Mythri DigiTech home">
-          <img className="block h-[calc(var(--nav-height)-0.75rem)] w-auto max-w-[6.25rem] object-contain" src={logo} width={859} height={585} alt="Mythri DigiTech Solutions" />
+        <a className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 min-[84rem]:translate-x-1" href="#home" aria-label="Mythri DigiTech home">
+          <img className="block h-auto max-h-[calc(var(--nav-height)-0.5rem)] w-36 object-contain sm:w-44 min-[84rem]:w-48" src={logo} width={2172} height={724} alt="Mythri DigiTech Solutions" />
         </a>
-        <ul className="hidden items-center min-[68rem]:flex">
+        <ul className="hidden items-center gap-1.5 min-[84rem]:flex [&>li:first-child]:mr-2 [&>li:not(:last-child)]:-translate-x-[clamp(12px,calc(25vw-324px),24px)]">
           {navigationItems.map((item, index) => <MenuItem key={item.label} item={item} desktop alignRight={index >= 6} />)}
           <li className="ml-2"><LoginButton /></li>
         </ul>
-        <details className={disclosure + ' min-[68rem]:hidden'}>
+        <details className={disclosure + ' min-[84rem]:hidden'}>
           <summary className={navItem + navBlue + activeItem + summaryClass + ' px-2.5'} aria-label="Toggle navigation">
             <Menu aria-hidden="true" size={23} />
           </summary>

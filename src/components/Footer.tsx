@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { useInView } from 'framer-motion'
 import { ArrowUp, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
-import logo from '../assets/logo.png'
+import logo from '../assets/logo-horizontal.png'
 import newsletterPhoto from '../assets/blog-micro-atm.jpg'
 import RevealWords from './reveal-words'
 
@@ -109,7 +109,7 @@ export default function Footer() {
         <div ref={columns} data-entrance-visible={columnsInView} className="home-content grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-[1.1fr_1fr_1fr_1.2fr]">
           <div data-entrance="up">
             <a href="#home" aria-label="Mythri DigiTech home" className="inline-flex rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mythri-blue)]">
-              <img src={logo} alt="Mythri DigiTech Solutions Private Limited" width={859} height={585} className="h-auto w-28" />
+              <img src={logo} alt="Mythri DigiTech Solutions Private Limited" width={2172} height={724} className="h-auto w-44 max-w-full sm:w-52" />
             </a>
             <p className="home-copy home-intro max-w-[30ch]">Explore everyday digital banking and payment services.</p>
             <ul aria-label="Social media and messaging" className="home-intro flex flex-wrap gap-2">

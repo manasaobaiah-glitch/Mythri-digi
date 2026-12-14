@@ -11,7 +11,7 @@ const loans = menu('Loans', items('Business Loan', 'Personal Loan', 'Gold Loan')
 const insurance = menu('Insurance Services', items('Life Insurance', 'Health Insurance', 'Travel Insurance', 'General Insurance'))
 
 export const navigationItems: NavigationItem[] = [
-  menu('Home', items('Home 1', 'Home 2')),
+  { label: 'Home' },
   menu('Prime Customer', [
     ...items('Utility Bill Payments', 'Education Fee Payment'),
     travel,

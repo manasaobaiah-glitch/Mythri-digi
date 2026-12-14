@@ -16,7 +16,7 @@ function ProblemPhoto({ problem, active, first }: { problem: BankingProblem; act
       height={1254}
       loading={first ? 'eager' : 'lazy'}
       decoding="async"
-      className={`absolute inset-0 size-full object-contain motion-safe:transition-[opacity,scale,translate] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(.22,1,.36,1)] ${active ? 'scale-100 opacity-100' : 'motion-safe:scale-[1.035] motion-safe:translate-x-3 opacity-0'}`}
+      className={`absolute inset-0 size-full object-contain motion-safe:transition-[opacity,scale,translate] motion-safe:duration-150 motion-safe:ease-[cubic-bezier(.22,1,.36,1)] ${active ? 'scale-100 opacity-100' : 'motion-safe:scale-[1.035] motion-safe:translate-x-3 opacity-0'}`}
     />
   )
 }

@@ -117,7 +117,7 @@ export default function Header() {
         <a className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 min-[84rem]:translate-x-1" href="#home" aria-label="Mythri DigiTech home">
           <img className="block h-auto max-h-[calc(var(--nav-height)-0.5rem)] w-36 object-contain sm:w-44 min-[84rem]:w-48" src={logo} width={2172} height={724} alt="Mythri DigiTech Solutions" />
         </a>
-        <ul className="hidden items-center gap-1.5 min-[84rem]:flex [&>li:first-child]:mr-2 [&>li:not(:last-child)]:-translate-x-[clamp(12px,calc(25vw-324px),24px)]">
+        <ul className="hidden items-center gap-1.5 min-[84rem]:flex [&>li:first-child]:mr-2 [&>li:not(:last-child)]:-translate-x-[clamp(16px,calc(40vw-521.6px),44px)]">
           {navigationItems.map((item, index) => <MenuItem key={item.label} item={item} desktop alignRight={index >= 6} />)}
           <li className="ml-2"><LoginButton /></li>
         </ul>

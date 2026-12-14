@@ -20,16 +20,11 @@
   }
 
   .banking-problem-progress {
-    animation: banking-problem-progress 2.5s linear both;
+    animation: banking-problem-progress 800ms linear both;
+    animation-play-state: running;
   }
 
   .banking-problems:has(:focus-visible) .banking-problem-progress {
     animation-play-state: paused;
-  }
-
-  @media (hover: hover) {
-    .banking-problems:hover .banking-problem-progress {
-      animation-play-state: paused;
-    }
   }
 }

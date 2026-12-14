@@ -68,7 +68,7 @@ function NewsletterBanner() {
               placeholder="Your email address"
               className="home-copy min-h-11 w-full min-w-0 rounded-full bg-white px-4 text-[#112744] placeholder:text-[#52647b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mythri-logo-yellow)]"
             />
-            <button type="submit" className="home-button shrink-0 cursor-pointer rounded-full border border-white/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            <button type="submit" data-text-control style={{ backgroundColor: 'var(--mythri-logo-yellow)', color: '#000000' }} className="home-button shrink-0 cursor-pointer rounded-full border border-white/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
               Subscribe
             </button>
           </div>
